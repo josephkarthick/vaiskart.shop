@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCart } from "@/components/cart/CartContext";
+import { notify } from "@/components/common/toast";
 
 type Product = {
   id: number;
@@ -25,7 +26,7 @@ export default function ProductCard({
   const { addToCart } = useCart();
 
   return (
-    <div className="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+<div className="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12 mb-4">
       <div className="single-shopping-card-one deals-of-day">
 
         <div className="image-and-action-area-wrapper">
@@ -84,11 +85,14 @@ export default function ProductCard({
           </div>
 
           <div className="cart-counter-action">
-            <button
-              type="button"
-              className="rts-btn btn-primary radious-sm with-icon"
-              onClick={() => addToCart(product)}
-            >
+			<button
+			type="button"
+			className="rts-btn btn-primary radious-sm with-icon"
+			onClick={() => {
+				addToCart(product);
+				notify.success(`${product.name} added to cart`);
+			}}
+			>
               <div className="btn-text">
                 Add To Cart
               </div>

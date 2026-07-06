@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useCart } from "@/components/cart/CartContext";
+import { notify } from "@/components/common/toast";
 
 type Product={
   id:number;
@@ -27,7 +28,7 @@ type Props={
 export default function QuickViewModal({product,isOpen,onClose}:Props){
   const {addToCart}=useCart();
   const [qty,setQty]=useState(1);
-  const [selectedImage,setSelectedImage]=useState("");
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   useEffect(()=>{
     if(product){
@@ -66,26 +67,69 @@ export default function QuickViewModal({product,isOpen,onClose}:Props){
               <span className="product-price"><span className="old-price">₹{product.mrp}</span> ₹{product.price}</span>
               <p>{product.description}</p>
 
-              <div className="product-bottom-action">
-                <div className="quantity-edit action-item">
-                  <button className="button" onClick={()=>setQty(q=>Math.max(1,q-1))}><i className="fal fa-minus"/></button>
-                  <input className="input" value={qty} readOnly/>
-                  <button className="button" onClick={()=>setQty(q=>q+1)}><i className="fal fa-plus"/></button>
-                </div>
+<div className="product-bottom-action">
 
-                <button className="rts-btn btn-primary radious-sm with-icon" onClick={()=>{
-                  for(let i=0;i<qty;i++) addToCart(product);
-                  onClose();
-                }}>
-                  <div className="btn-text">Add To Cart</div>
-                  <div className="arrow-icon"><i className="fa-regular fa-cart-shopping"/></div>
-                  <div className="arrow-icon"><i className="fa-regular fa-cart-shopping"/></div>
-                </button>
+  <div className="quantity-edit action-item">
 
-                <Link href={`/products/${product.id}`} className="rts-btn btn-primary ml--20">
-                  View Details
-                </Link>
-              </div>
+    <button
+      className="button"
+      onClick={() => setQty((q) => Math.max(1, q - 1))}
+    >
+      <i className="fal fa-minus" />
+    </button>
+
+    <input
+      className="input"
+      value={qty}
+      readOnly
+    />
+
+    <button
+      className="button"
+      onClick={() => setQty((q) => q + 1)}
+    >
+      <i className="fal fa-plus" />
+    </button>
+
+  </div>
+
+  <button
+    className="rts-btn btn-primary radious-sm with-icon"
+    onClick={() => {
+      for (let i = 0; i < qty; i++) {
+        addToCart(product);
+      }
+
+      notify.success(
+        `${qty} ${qty > 1 ? "items" : "item"} added to cart`
+      );
+
+      onClose();
+    }}
+  >
+    <div className="btn-text">
+      Add To Cart
+    </div>
+
+    <div className="arrow-icon">
+      <i className="fa-regular fa-cart-shopping" />
+    </div>
+
+    <div className="arrow-icon">
+      <i className="fa-regular fa-cart-shopping" />
+    </div>
+
+  </button>
+
+  <Link
+    href={`/products/${product.id}`}
+    className="rts-btn btn-primary ml--20"
+    onClick={onClose}
+  >
+    View Details
+  </Link>
+
+</div>
 
               <div className="product-uniques">
                 <span><strong>SKU:</strong> {product.sku}</span><br/>

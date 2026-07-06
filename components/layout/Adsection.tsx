@@ -16,24 +16,16 @@ export default function AdSection() {
       <div className="row g-4">
 	  
         <div className="col-lg-3 col-md-6 col-sm-12 col-12">
-          <div className="single-feature-card bg_image one">
+          <div className="single-feature-card bg_image two">
             <div className="content-area">
-              <a href="shop-grid-sidebar.html" className="rts-btn btn-primary">
-                Weekend Discount
+              <a href="https://www.amazon.in/s?k=VaisKart&ref=bl_dp_s_web_0" target="_blank" className="rts-btn btn-primary">
+                Shop Now 
               </a>
               <h3 className="title">
-                Drink Fresh Corn Juice <br />
-                <span>Good Taste</span>
+                High Quality Bags <br />
+                <span>Say Goodbye to Mess.</span>
               </h3>
-              <a href="shop-grid-sidebar.html" className="shop-now-goshop-btn">
-                <span className="text">Shop Now</span>
-                <div className="plus-icon">
-                  <i className="fa-sharp fa-regular fa-plus" />
-                </div>
-                <div className="plus-icon">
-                  <i className="fa-sharp fa-regular fa-plus" />
-                </div>
-              </a>
+
             </div>
           </div>
         </div>	  
@@ -41,22 +33,13 @@ export default function AdSection() {
         <div className="col-lg-3 col-md-6 col-sm-12 col-12">
           <div className="single-feature-card bg_image one">
             <div className="content-area">
-              <a href="shop-grid-sidebar.html" className="rts-btn btn-primary">
-                Weekend Discount
+              <a href="https://amzn.in/d/07zp1uL8" target="_blank" className="rts-btn btn-primary">
+                Shop Now
               </a>
               <h3 className="title">
-                Drink Fresh Corn Juice <br />
-                <span>Good Taste</span>
+                Strong Food Container <br />
+                <span>Fresh Every Time.</span>
               </h3>
-              <a href="shop-grid-sidebar.html" className="shop-now-goshop-btn">
-                <span className="text">Shop Now</span>
-                <div className="plus-icon">
-                  <i className="fa-sharp fa-regular fa-plus" />
-                </div>
-                <div className="plus-icon">
-                  <i className="fa-sharp fa-regular fa-plus" />
-                </div>
-              </a>
             </div>
           </div>
         </div>

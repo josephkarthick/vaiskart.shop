@@ -1,31 +1,25 @@
 export const products = [
+  // ---------------- Garbage Bags ----------------
+
   {
     id: 1,
     category: "Garbage Bag",
     name: "Garbage Bag Lite",
-    description:
-      "Premium quality garbage bag for home, office and commercial use.",
-
-    weight: "Small Roll",
-
-    price: 49,
-    mrp: 59,
-    discount: 17,
-
+    description: "Small garbage bags for kitchen, bathroom and office bins.",
+    weight: "17 × 19 Inches",
+    price: 205,
+    mrp: 350,
+	gst : 18,
+    discount: 41,
     featured: true,
     ads: true,
-
-    sku: "BO1D0MX8SJ",
-    tags: "Garbage Bag, Plastic",
+    sku: "VK-LITE-S",
+    tags: "Garbage Bag, Kitchen, HDPE",
     type: "Plastic",
-
-    image: "/assets/images/grocery/17.jpg",
-
+    image: "/assets/images/products/Garbage_Bags/lite-front.webp",
     images: [
-      "/assets/images/grocery/17.jpg",
-      "/assets/images/grocery/18.jpg",
-      "/assets/images/grocery/19.jpg",
-      "/assets/images/grocery/20.jpg",
+      "/assets/images/products/Garbage_Bags/lite-front.webp",
+      "/assets/images/products/Garbage_Bags/lite-back.webp",
     ],
   },
 
@@ -33,56 +27,157 @@ export const products = [
     id: 2,
     category: "Garbage Bag",
     name: "Garbage Bag Standard",
-    description:
-      "Heavy-duty garbage bag suitable for daily household waste.",
-
-    weight: "Medium Roll",
-
-    price: 59,
-    mrp: 69,
-    discount: 15,
-
+    description: "Medium garbage bags for everyday household waste.",
+    weight: "19 × 21 Inches",
+    price: 240,
+    mrp: 489,
+	gst : 18,
+    discount: 51,
     featured: true,
     ads: false,
-
-    sku: "BO1D0MX8SK",
-    tags: "Garbage Bag, Plastic",
+    sku: "VK-STANDARD-M",
+    tags: "Garbage Bag",
     type: "Plastic",
-
-    image: "/assets/images/grocery/18.jpg",
-
+    image: "/assets/images/products/Garbage_Bags/standard-front.webp",
     images: [
-      "/assets/images/grocery/18.jpg",
-      "/assets/images/grocery/17.jpg",
-      "/assets/images/grocery/19.jpg",
+      "/assets/images/products/Garbage_Bags/standard-front.webp",
+      "/assets/images/products/Garbage_Bags/standard-back.webp",
     ],
   },
 
   {
     id: 3,
-    category: "Cleaning",
-    name: "Floor Cleaner",
-    description:
-      "Powerful floor cleaner with fresh fragrance.",
-
-    weight: "1 Litre",
-
-    price: 149,
-    mrp: 179,
-    discount: 17,
-
-    featured: false,
+    category: "Garbage Bag",
+    name: "Garbage Bag Max",
+    description: "Large heavy-duty garbage bags.",
+    weight: "24 × 32 Inches",
+    price: 260,
+    mrp: 490,
+	gst : 18,
+    discount: 47,
+    featured: true,
     ads: false,
-
-    sku: "CLN001",
-    tags: "Cleaning",
-    type: "Liquid",
-
-    image: "/assets/images/grocery/19.jpg",
-
+    sku: "VK-MAX-L",
+    tags: "Garbage Bag",
+    type: "Plastic",
+    image: "/assets/images/products/Garbage_Bags/max-front.webp",
     images: [
-      "/assets/images/grocery/19.jpg",
-      "/assets/images/grocery/20.jpg",
+      "/assets/images/products/Garbage_Bags/max-front.webp",
+      "/assets/images/products/Garbage_Bags/max-back.webp",
     ],
   },
+
+  {
+    id: 4,
+    category: "Garbage Bag",
+    name: "Garbage Bag Ultra",
+    description: "Extra strong garbage bags for large bins.",
+    weight: "30 × 37 Inches",
+    price: 340,
+    mrp: 599,
+	gst : 18,
+    discount: 43,
+    featured: true,
+    ads: false,
+    sku: "VK-ULTRA-XL",
+    tags: "Garbage Bag",
+    type: "Plastic",
+    image: "/assets/images/products/Garbage_Bags/ultra-front.webp",
+    images: [
+      "/assets/images/products/Garbage_Bags/ultra-front.webp",
+      "/assets/images/products/Garbage_Bags/ultra-back.webp",
+    ],
+  },
+
+  {
+    id: 5,
+    category: "Garbage Bag",
+    name: "Garbage Bag Mega",
+    description: "Jumbo garbage bags for commercial use.",
+    weight: "30 × 57 Inches",
+    price: 375,
+    mrp: 599,
+	gst : 18,
+    discount: 37,
+    featured: true,
+    ads: true,
+    sku: "VK-MEGA-XXL",
+    tags: "Garbage Bag",
+    type: "Plastic",
+    image: "/assets/images/products/Garbage_Bags/mega-front.webp",
+    images: [
+      "/assets/images/products/Garbage_Bags/mega-front.webp",
+      "/assets/images/products/Garbage_Bags/mega-back.webp",
+    ],
+  },
+
+  // ---------------- Food Containers ----------------
+
+  {
+    id: 6,
+    category: "Food Container",
+    name: "250ml Food Container (Pack of 15)",
+    description: "Round food container with airtight lid.",
+    weight: "250ml",
+    price: 339,
+    mrp: 1699,
+	gst : 18,
+    discount: 80,
+    featured: false,
+    new_arrival: true,	
+    ads: false,
+    sku: "FC250-15",
+    tags: "Food Container",
+    type: "Plastic",
+    image: "/assets/images/products/Food_Containers/250-15-front.webp",
+    images: [
+      "/assets/images/products/Food_Containers/250-15-front.webp",
+      "/assets/images/products/Food_Containers/250-15-back.webp",
+    ],
+  },
+
+  {
+    id: 9,
+    category: "Food Container",
+    name: "500ml Food Container (Pack of 15)",
+    weight: "500ml",
+    price: 349,
+    mrp: 1899,
+	gst : 18,
+    discount: 82,
+    featured: false,
+	new_arrival: true,
+    ads: false,
+    sku: "FC500-15",
+    tags: "Food Container",
+    type: "Plastic",
+    image: "/assets/images/products/Food_Containers/500-15-front.webp",
+    images: [
+      "/assets/images/products/Food_Containers/500-15-front.webp",
+      "/assets/images/products/Food_Containers/500-15-back.webp",
+    ],
+  },
+
+  {
+    id: 12,
+    category: "Food Container",
+    name: "750ml Food Container (Pack of 15)",
+    weight: "750ml",
+    price: 369,
+    mrp: 1899,
+	gst : 18,
+    discount: 81,
+    featured: false,
+	new_arrival: true,
+    ads: true,
+    sku: "FC750-15",
+    tags: "Food Container",
+    type: "Plastic",
+    image: "/assets/images/products/Food_Containers/750-15-front.webp",
+    images: [
+      "/assets/images/products/Food_Containers/750-15-front.webp",
+      "/assets/images/products/Food_Containers/750-15-back.webp",
+    ],
+  },
+
 ];

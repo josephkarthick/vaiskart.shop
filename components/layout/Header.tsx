@@ -2,9 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { products } from "@/components/product/data";
 import { useCart } from "@/components/cart/CartContext";
+import { notify } from "@/components/common/toast";
 
 export default function Header() {
 
@@ -16,7 +18,7 @@ export default function Header() {
   } = useCart();
 
   const [search, setSearch] = useState("");
-
+  const pathname = usePathname();
   const categories = [...new Set(products.map((p) => p.category))];
 
   const filteredProducts = products.filter((product) => {
@@ -39,30 +41,45 @@ export default function Header() {
           <div className="row">
             <div className="col-lg-12">
               <div className="bwtween-area-header-top header-top-style-four">
-                <div className="hader-top-menu">
-                  <a href="#">About Us</a>
-                  <a href="#">My Account </a>
-                  <a href="#">Wishlist</a>
-                  <a href="#">Order Tracking</a>
-                </div>
-                <p>Welcome to our Organic store&nbsp;EkoMart!</p>
-                <div className="follow-us-social">
-                  <span>Follow Us:</span>
-                  <div className="social">
-                    <a href="#">
-                      <i className="fa-brands fa-facebook-f" />
-                    </a>
-                    <a href="#">
-                      <i className="fa-brands fa-youtube" />
-                    </a>
-                    <a href="#">
-                      <i className="fa-regular fa-basketball" />
-                    </a>
-                    <a href="#">
-                      <i className="fa-brands fa-skype" />
-                    </a>
-                  </div>
-                </div>
+
+                <p>Welcome to our Online store&nbsp;VaisKart!</p>
+<div className="follow-us-social">
+  <span>Follow Us:</span>
+
+  <div className="social">
+
+    {/* Facebook */}
+    <a
+      href="https://www.facebook.com/vaiskart"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Facebook"
+    >
+      <i className="fa-brands fa-facebook-f" />
+    </a>
+
+    {/* Instagram */}
+    <a
+      href="https://www.instagram.com/vaiskart/?utm_source=ig_web_button_share_sheet"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Instagram"
+    >
+      <i className="fa-brands fa-instagram" />
+    </a>
+
+    {/* Amazon */}
+    <a
+      href="https://www.amazon.in/s?k=VaisKart&ref=bl_dp_s_web_0"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Amazon"
+    >
+      <i className="fa-brands fa-amazon" />
+    </a>
+
+  </div>
+</div>
               </div>
             </div>
           </div>
@@ -78,11 +95,17 @@ export default function Header() {
                     <div className="col-lg-12">
                       <div className="logo-search-category-wrapper style-five-call-us">
                         <a href="index.html" className="logo-area">
-                          <img
+
+						  <img
                             src="/assets/images/logo/logo-01.svg"
-                            alt="logo-main"
-                            className="logo"
-                          />
+  alt="VaisKart"
+  width={180}
+  height={55}
+  style={{
+    width: "180px",
+    height: "auto",
+  }}
+/>
                         </a>
                         <div className="category-search-wrapper style-five">
                           <div className="location-area">
@@ -197,7 +220,7 @@ export default function Header() {
                         </div>
                         <div className="accont-wishlist-cart-area-header">
                           <a
-                            href="account.html"
+                            href="#"
                             className="btn-border-only account"
                           >
                             <i className="fa-light fa-user" />
@@ -271,13 +294,16 @@ export default function Header() {
 
           </div>
 
-          <div
-            className="close-c1"
-            onClick={() => removeFromCart(item.id)}
-            style={{ cursor: "pointer" }}
-          >
-            <i className="fa-regular fa-x" />
-          </div>
+			<div
+			className="close-c1"
+			onClick={() => {
+				removeFromCart(item.id);
+				notify.info(`${item.name} removed from cart`);
+			}}
+			style={{ cursor: "pointer" }}
+			>
+			<i className="fa-regular fa-x" />
+			</div>
 
         </div>
 
@@ -313,31 +339,25 @@ export default function Header() {
 
         </div>
 
-        <p>
 
-          Spend More <span>₹500</span> to reach{" "}
-
-          <span>Free Shipping</span>
-
-        </p>
 
       </div>
 
       <div className="button-wrapper d-flex align-items-center justify-content-between">
 
-        <a
-          href="/cart"
+        <Link
+          href="/ViewCart"
           className="rts-btn btn-primary"
         >
           View Cart
-        </a>
+        </Link>
 
-        <a
+        <Link
           href="/checkout"
           className="rts-btn btn-primary border-only"
         >
           CheckOut
-        </a>
+        </Link>
 
       </div>
 
@@ -377,16 +397,16 @@ export default function Header() {
 
     <li key={category}>
 
-      <a href="#" className="menu-item">
+      <Link href="#" className="menu-item">
         <img
-          src="/assets/images/icons/01.svg"
+          src="/assets/images/icons/10.svg"
           alt={category}
         />
 
         <span>{category}</span>
 
         <i className="fa-regular fa-plus" />
-      </a>
+      </Link>
 
       <ul className="submenu mm-collapse">
 
@@ -396,12 +416,12 @@ export default function Header() {
 
             <li key={product.id}>
 
-              <a
+              <Link
                 className="mobile-menu-link"
                 href={`/products/${product.id}`}
               >
                 {product.name}
-              </a>
+              </Link>
 
             </li>
 
@@ -417,30 +437,59 @@ export default function Header() {
                   </div>
                   <div className="nav-area">
                     <nav>
-                      <ul className="parent-nav">
-                        <li className="parent has-dropdown">
-							<Link href="/" className="nav-link">
+						<ul className="parent-nav">
+						
+						<li className="parent">
+							<Link
+							href="/"
+							className="nav-link"
+							style={{
+								color: pathname === "/" ? "#8B5CF6" : "",
+								fontWeight: pathname === "/" ? "600" : "400",
+							}}
+							>
 							Home
 							</Link>
-                        </li>
-                        <li className="parent">
-                          <a href="about.html">About</a>
-                        </li>
-                        <li className="parent">
-                          <a href="contact.html">Contact</a>
-                        </li>
-                      </ul>
+						</li>
+						
+						<li className="parent">
+							<Link
+							href="/about"
+							className="nav-link"
+							style={{
+								color: pathname === "/about" ? "#8B5CF6" : "",
+								fontWeight: pathname === "/about" ? "600" : "400",
+							}}
+							>
+							About
+							</Link>
+						</li>
+						
+						<li className="parent">
+							<Link
+							href="/contact"
+							className="nav-link"
+							style={{
+								color: pathname === "/contact" ? "#8B5CF6" : "",
+								fontWeight: pathname === "/contact" ? "600" : "400",
+							}}
+							>
+							Contact
+							</Link>
+						</li>
+						
+						</ul>
                     </nav>
                   </div>
                 </div>
                 <div className="right-btn-area header-five">
                   <a href="#" className="btn-narrow">
-                    Trending Products
+                    Quality First
                   </a>
-                  <button className="rts-btn btn-primary">
-                    Get 30% Discount Now
-                    <span>Sale</span>
-                  </button>
+					<button className="rts-btn btn-primary">
+					Shop More
+					<span>Save More</span>
+					</button>
                 </div>
                 {/* button-area end */}
               </div>
@@ -455,59 +504,16 @@ export default function Header() {
                   />
                 </a>
                 <div className="category-search-wrapper">
-                  <div className="category-btn category-hover-header">
-                    <img
-                      className="parent"
-                      src="/assets/images/icons/bar-1.svg"
-                      alt="icons"
-                    />
-                    <span>Categories</span>
-                    <ul className="category-sub-menu">
-                      <li>
-                        <a href="#" className="menu-item">
-                          <img src="/assets/images/icons/01.svg" alt="icons" />
-                          <span>Breakfast &amp; Dairy</span>
-                          <i className="fa-regular fa-plus" />
-                        </a>
-                      </li>
-                      <li>
-                        <a href="#" className="menu-item">
-                          <img src="/assets/images/icons/03.svg" alt="icons" />
-                          <span>Breads &amp; Bakery</span>
-                        </a>
-                      </li>
-                    </ul>
-                  </div>
-                  <form action="#" className="search-header">
-                    <input
-                      type="text"
-                      placeholder="Search for products, categories or brands"
-                      required=""
-                    />
-                    <button className="rts-btn btn-primary radious-sm with-icon">
-                      <span className="btn-text">Search</span>
-                      <span className="arrow-icon">
-                        <i className="fa-light fa-magnifying-glass" />
-                      </span>
-                      <span className="arrow-icon">
-                        <i className="fa-light fa-magnifying-glass" />
-                      </span>
-                    </button>
-                  </form>
+
+
                 </div>
                 <div className="main-wrapper-action-2 d-flex">
                   <div className="accont-wishlist-cart-area-header">
-                    <a href="account.html" className="btn-border-only account">
+                    <a href="#" className="btn-border-only account">
                       <i className="fa-light fa-user" />
                       Account
                     </a>
-                    <a
-                      href="wishlist.html"
-                      className="btn-border-only wishlist"
-                    >
-                      <i className="fa-regular fa-heart" />
-                      Wishlist
-                    </a>
+
                     <div className="btn-border-only cart category-hover-header">
                       <i className="fa-sharp fa-regular fa-cart-shopping" />
                       <span className="text">My Cart</span>
@@ -515,69 +521,9 @@ export default function Header() {
                         <h5 className="shopping-cart-number">
                           Shopping Cart (03)
                         </h5>
-                        <div className="cart-item-1 border-top">
-                          <div className="img-name">
-                            <div className="thumbanil">
-                              <img src="/assets/images/shop/cart-1.png" alt="" />
-                            </div>
-                            <div className="details">
-                              <a href="shop-details.html">
-                                <h5 className="title">
-                                  Foster Farms Breast Nuggets Shaped Chicken
-                                </h5>
-                              </a>
-                              <div className="number">
-                                1 <i className="fa-regular fa-x" />
-                                <span>$36.00</span>
-                              </div>
-                            </div>
-                          </div>
-                          <div className="close-c1">
-                            <i className="fa-regular fa-x" />
-                          </div>
-                        </div>
-                        <div className="cart-item-1">
-                          <div className="img-name">
-                            <div className="thumbanil">
-                              <img src="/assets/images/shop/05.png" alt="" />
-                            </div>
-                            <div className="details">
-                              <a href="shop-details.html">
-                                <h5 className="title">
-                                  Foster Farms Breast Nuggets Shaped Chicken
-                                </h5>
-                              </a>
-                              <div className="number">
-                                1 <i className="fa-regular fa-x" />
-                                <span>$36.00</span>
-                              </div>
-                            </div>
-                          </div>
-                          <div className="close-c1">
-                            <i className="fa-regular fa-x" />
-                          </div>
-                        </div>
-                        <div className="cart-item-1">
-                          <div className="img-name">
-                            <div className="thumbanil">
-                              <img src="/assets/images/shop/04.png" alt="" />
-                            </div>
-                            <div className="details">
-                              <a href="shop-details.html">
-                                <h5 className="title">
-                                  Foster Farms Breast Nuggets Shaped Chicken
-                                </h5>
-                              </a>
-                              <div className="number">
-                                1 <i className="fa-regular fa-x" />
-                                <span>$36.00</span>
-                              </div>
-                            </div>
-                          </div>
-                          <div className="close-c1">
-                            <i className="fa-regular fa-x" />
-                          </div>
-                        </div>
+
+
+
                         <div className="sub-total-cart-balance">
                           <div className="bottom-content-deals mt--10">
                             <div className="top">
@@ -602,12 +548,12 @@ export default function Header() {
                             </p>
                           </div>
                           <div className="button-wrapper d-flex align-items-center justify-content-between">
-                            <a
-                              href="cart.html"
+                            <Link
+                              href="/ViewCart"
                               className="rts-btn btn-primary "
                             >
                               View Cart
-                            </a>
+                            </Link>
                             <a
                               href="checkout.html"
                               className="rts-btn btn-primary border-only"

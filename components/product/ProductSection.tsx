@@ -9,7 +9,9 @@ export default function ProductSection() {
   const featuredProducts = products.filter(
     (product) => product.featured
   );
-
+  const newArrivalProducts = products.filter(
+    (product) => product.new_arrival
+  );
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -45,6 +47,32 @@ export default function ProductSection() {
 
         </div>
       </div>
+
+<div className="rts-category-area rts-section-gapTop">
+  <div className="container">
+
+    <h2 className="title-left">New Arrivals</h2>
+
+    <div className="row">
+      <div className="col-lg-12">
+        <div className="cover-card-main-over">
+
+          <div className="row">
+            {newArrivalProducts.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                onQuickView={handleQuickView}
+              />
+            ))}
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
 
       <QuickViewModal
         product={selectedProduct}

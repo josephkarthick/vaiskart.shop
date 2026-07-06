@@ -1,6 +1,10 @@
 import "./globals.css";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+
 import Script from "next/script";
 import { CartProvider } from "@/components/cart/CartContext";
 
@@ -25,6 +29,18 @@ export default function RootLayout({
         </main>
 
         <Footer />
+		
+		<ToastContainer
+			position="top-right"
+			autoClose={2500}
+			hideProgressBar={false}
+			newestOnTop
+			closeOnClick
+			pauseOnHover
+			draggable
+			theme="light"
+		/>		
+		
       </CartProvider>
         {/* Supabase */}
         <Script

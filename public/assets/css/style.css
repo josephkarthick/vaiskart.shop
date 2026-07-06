@@ -18070,13 +18070,15 @@ li.with-megamenu:hover .rts-megamenu {
 }
 
 .single-feature-card {
-  background-image: url(../images/category/01.jpg);
+  background-image: url(../images/ads/02.webp);
   height: 400px;
   border-radius: 6px;
   background-repeat: no-repeat;
   background-size: cover;
   padding: 40px;
 }
+
+
 
 @media only screen and (min-width: 1200px) and (max-width: 1599px) {
   .single-feature-card {
@@ -18105,7 +18107,7 @@ li.with-megamenu:hover .rts-megamenu {
 }
 
 .single-feature-card.two {
-  background-image: url(../images/category/02.jpg);
+  background-image: url(../images/ads/01.webp);
 }
 
 .single-feature-card.three {
@@ -18701,7 +18703,7 @@ li.with-megamenu:hover .rts-megamenu {
 }
 
 .single-shopping-card-one.deals-of-day .cart-counter-action .rts-btn {
-  background: #629d23;
+  background: #39058b;
   color: #629D23;
   border: 1px solid #629D23;
   width: 100%;
@@ -18843,7 +18845,7 @@ li.with-megamenu:hover .rts-megamenu {
 }
 
 .single-discount-with-bg {
-  background-image: url(../images/discount-product/01.jpg);
+  background-image: url(../images/ads/03.webp);
   padding: 40px 50px;
   background-repeat: no-repeat;
   background-size: cover;
@@ -20396,7 +20398,7 @@ li.with-megamenu:hover .rts-megamenu {
 }
 
 .bg_blue-footer {
-  background: #25332C;
+  background: #320f69;
 }
 
 .bg_blue-footer .single-footer-wized .footer-title {
