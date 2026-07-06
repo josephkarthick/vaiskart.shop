@@ -11,20 +11,22 @@ export const products = [
     price: 49,
     mrp: 59,
     discount: 17,
+
     featured: true,
+    ads: true,
 
     sku: "BO1D0MX8SJ",
     tags: "Garbage Bag, Plastic",
     type: "Plastic",
 
-	image: "/assets/images/grocery/17.jpg",
-	
-	images: [
-	"/assets/images/grocery/17.jpg",
-	"/assets/images/grocery/18.jpg",
-	"/assets/images/grocery/19.jpg",
-	"/assets/images/grocery/20.jpg",
-	],
+    image: "/assets/images/grocery/17.jpg",
+
+    images: [
+      "/assets/images/grocery/17.jpg",
+      "/assets/images/grocery/18.jpg",
+      "/assets/images/grocery/19.jpg",
+      "/assets/images/grocery/20.jpg",
+    ],
   },
 
   {
@@ -39,7 +41,9 @@ export const products = [
     price: 59,
     mrp: 69,
     discount: 15,
+
     featured: true,
+    ads: false,
 
     sku: "BO1D0MX8SK",
     tags: "Garbage Bag, Plastic",
@@ -66,7 +70,9 @@ export const products = [
     price: 149,
     mrp: 179,
     discount: 17,
+
     featured: false,
+    ads: false,
 
     sku: "CLN001",
     tags: "Cleaning",

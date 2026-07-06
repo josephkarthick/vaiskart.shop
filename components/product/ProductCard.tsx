@@ -15,9 +15,13 @@ type Product = {
 
 type ProductCardProps = {
   product: Product;
+  onQuickView: (product: Product) => void;
 };
 
-export default function ProductCard({ product }: ProductCardProps) {
+export default function ProductCard({
+  product,
+  onQuickView,
+}: ProductCardProps) {
   const { addToCart } = useCart();
 
   return (
@@ -47,13 +51,12 @@ export default function ProductCard({ product }: ProductCardProps) {
           </Link>
 
           <div className="action-share-option">
-            <div
-              className="single-action openuptip cta-quickview"
-              data-flow="up"
-              title="Quick View"
-            >
-              <i className="fa-regular fa-eye" />
-            </div>
+<div
+    className="single-action openuptip cta-quickview"
+    onClick={() => onQuickView(product)}
+>
+    <i className="fa-regular fa-eye" />
+</div>
           </div>
 
         </div>

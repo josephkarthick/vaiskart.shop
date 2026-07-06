@@ -32,16 +32,6 @@ export default function RootLayout({
           strategy="afterInteractive"
         />
 
-        {/* Custom Scripts */}
-        <Script
-          src="/assets/js/product.js"
-          strategy="afterInteractive"
-        />
-
-        <Script
-          src="/assets/js/app.js"
-          strategy="afterInteractive"
-        />
 
         <Script
           src="/assets/js/plugins.js"

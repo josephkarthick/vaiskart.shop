@@ -1,6 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import ProductCard from "@/components/product/ProductCard";
+import QuickViewModal from "@/components/product/QuickViewModal";
 import { products } from "@/components/product/data";
 
 export default function ProductSection() {
@@ -8,11 +10,21 @@ export default function ProductSection() {
     (product) => product.featured
   );
 
+  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleQuickView = (product: any) => {
+    setSelectedProduct(product);
+    setIsModalOpen(true);
+  };
+
   return (
     <>
       <div className="rts-category-area rts-section-gapTop">
         <div className="container">
-			<h2 className="title-left">Featured Products</h2>
+
+          <h2 className="title-left">Featured Products</h2>
+
           <div className="row">
             <div className="col-lg-12">
               <div className="cover-card-main-over">
@@ -22,6 +34,7 @@ export default function ProductSection() {
                     <ProductCard
                       key={product.id}
                       product={product}
+                      onQuickView={handleQuickView}
                     />
                   ))}
                 </div>
@@ -29,9 +42,17 @@ export default function ProductSection() {
               </div>
             </div>
           </div>
+
         </div>
-		  </div>
-<div className="mb-5"></div>
-		</>
+      </div>
+
+      <QuickViewModal
+        product={selectedProduct}
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+      />
+
+      <div className="mb-5"></div>
+    </>
   );
 }

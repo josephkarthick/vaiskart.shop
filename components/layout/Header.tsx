@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { products } from "@/components/product/data";
@@ -89,9 +90,9 @@ export default function Header() {
                               <i className="fa-regular fa-phone-volume" />
                             </div>
                             <div className="information">
-                              <span>Hotline Number</span>
+                              <span>Sales Number</span>
                               <a href="#">
-                                <p>+259 2158 2316</p>
+                                <p>+91 94980  43243</p>
                               </a>
                             </div>
                           </div>
@@ -147,16 +148,16 @@ export default function Header() {
   onClick={() => setSearch("")}
 >
 						
-									<img
-									src={product.image}
-									width="60"
-									height="60"
-									alt={product.name}
-									style={{
-										objectFit: "cover",
-										marginRight: "12px",
-									}}
-									/>
+<img
+  src={product.image}
+  width="60"
+  height="60"
+  alt={product.name}
+  style={{
+    objectFit: "cover",
+    marginRight: "12px",
+  }}
+/>
 						
 									<div>
 						
@@ -202,14 +203,7 @@ export default function Header() {
                             <i className="fa-light fa-user" />
                             Account
                           </a>
-                          <a
-                            href="wishlist.html"
-                            className="btn-border-only wishlist"
-                          >
-                            <i className="fa-regular fa-heart" />
-                            Wishlist
-                            <span className="number">2</span>
-                          </a>
+
 <div className="btn-border-only cart category-hover-header">
 
   <i className="fa-sharp fa-regular fa-cart-shopping" />
@@ -385,7 +379,7 @@ export default function Header() {
 
       <a href="#" className="menu-item">
         <img
-          src="//assets/images/icons/01.svg"
+          src="/assets/images/icons/01.svg"
           alt={category}
         />
 
