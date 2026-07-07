@@ -50,16 +50,13 @@ export default function AdSection() {
 			className="single-discount-with-bg"
 			style={{ minHeight: "400px" }}
 		>
-			<div className="inner-content">
-			<h4 className="title">
-				Alpro Organic Flavored <br />
-				Fresh Juice
-			</h4>
-			<div className="price-area">
-				<span>Only</span>
-				<h4 className="title">$15.00</h4>
-			</div>
-			</div>
+<div className="inner-content">
+  <h4 className="title">
+    Now Available <br />
+    On Amazon
+  </h4>
+
+</div>
 		</a>
 		</div>
 		

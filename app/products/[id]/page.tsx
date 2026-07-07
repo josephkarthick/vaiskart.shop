@@ -287,47 +287,86 @@ export default function ProductDetailsPage() {
             </div>
           </div>
         </div>
+		
         <div className="col-lg-3  rts-sticky-column-item">
           <div className="theiaStickySidebar">
-            <div className="shop-sight-sticky-sidevbar  mb--20">
-              <h6 className="title">Available offers</h6>
-              <div className="single-offer-area">
-                <div className="icon">
-                  <img src="/assets/images/shop/01.svg" alt="icon" />
-                </div>
-                <div className="details">
-                  <p>
-                    Get %5 instant discount for the 1st Flipkart Order using
-                    Ekomart UPI T&amp;C
-                  </p>
-                </div>
-              </div>
-              <div className="single-offer-area">
-                <div className="icon">
-                  <img src="/assets/images/shop/02.svg" alt="icon" />
-                </div>
-                <div className="details">
-                  <p>
-                    Flat $250 off on Citi-branded Credit Card EMI Transactions
-                    on orders of $30 and above T&amp;C
-                  </p>
-                </div>
-              </div>
-              <div className="single-offer-area">
-                <div className="icon">
-                  <img src="/assets/images/shop/03.svg" alt="icon" />
-                </div>
-                <div className="details">
-                  <p>Free Worldwide Shipping on all orders over $100</p>
-                </div>
-              </div>
-            </div>
-            <div className="our-payment-method">
-              <h5 className="title">Guaranteed Safe Checkout</h5>
-              <img src="/assets/images/shop/03.png" alt="" />
-            </div>
+			<div className="shop-sight-sticky-sidevbar mb--20">
+			<h6 className="title">Why Choose VaisKart?</h6>
+			
+			<div className="single-offer-area">
+				<div className="icon">
+				<i className="fa-solid fa-shield-check"></i>
+				</div>
+				<div className="details">
+				<p>
+					Premium quality products made with durable and food-grade materials.
+				</p>
+				</div>
+			</div>
+			
+			<div className="single-offer-area">
+				<div className="icon">
+				<i className="fa-solid fa-truck-fast"></i>
+				</div>
+				<div className="details">
+				<p>
+					Fast delivery across India with secure packaging.
+				</p>
+				</div>
+			</div>
+			
+			<div className="single-offer-area">
+				<div className="icon">
+				<i className="fa-solid fa-headset"></i>
+				</div>
+				<div className="details">
+				<p>
+					Dedicated customer support for retail and bulk orders.
+				</p>
+				</div>
+			</div>
+			
+			<div className="single-offer-area">
+				<div className="icon">
+				<i className="fa-solid fa-box-open"></i>
+				</div>
+				<div className="details">
+				<p>
+					Strong, leak-proof and reliable products for everyday use.
+				</p>
+				</div>
+			</div>
+			</div>
+			
+			
+			<div className="our-payment-method">
+			<h5 className="title">Shop with Confidence</h5>
+			
+			<div className="d-flex align-items-center mb-3">
+				<i className="fa-solid fa-lock text-success me-2"></i>
+				<span>100% Secure Checkout</span>
+			</div>
+			
+			<div className="d-flex align-items-center mb-3">
+				<i className="fa-solid fa-credit-card text-primary me-2"></i>
+				<span>UPI, Cards & Net Banking</span>
+			</div>
+			
+			<div className="d-flex align-items-center mb-3">
+				<i className="fa-solid fa-arrow-rotate-left text-warning me-2"></i>
+				<span>Easy Support</span>
+			</div>
+			
+			<div className="d-flex align-items-center">
+				<i className="fa-solid fa-phone text-danger me-2"></i>
+				<span>+91 94980 43243</span>
+			</div>
+			</div>
+			
+			
           </div>
         </div>
+		
       </div>
     </div>
   </div>

@@ -21,7 +21,7 @@ const subtotal = cartItems.reduce(
 const gstAmount = cartItems.reduce(
   (sum, item) =>
     sum +
-    (item.price * (item.quantity ?? 1) * item.gst) / 100,
+    (item.price * item.qty * item.gst) / 100,
   0
 );
 
@@ -56,43 +56,52 @@ const grandTotal = subtotal + gstAmount;
                 <div className="subtotal"><p>SubTotal</p></div>
               </div>
 
-              {cartItems.map((item) => (
-                <div className="single-cart-area-list main item-parent" key={item.id}>
-                  <div className="product-main-cart">
-                    <div
-                      className="close section-activation"
-                      style={{ cursor: "pointer" }}
-                      onClick={() => {
-                        removeFromCart(item.id);
-                        notify.info(`${item.name} removed from cart`);
-                      }}
-                    >
-                      <i className="fa-regular fa-x" />
-                    </div>
+{cartItems.map((item) => (
+  <div
+    className="single-cart-area-list main item-parent"
+    key={item.id}
+  >
+    <div className="product-main-cart">
+      <div
+        className="close section-activation"
+        style={{ cursor: "pointer" }}
+        onClick={() => {
+          removeFromCart(item.id);
+          notify.info(`${item.name} removed from cart`);
+        }}
+      >
+        <i className="fa-regular fa-x" />
+      </div>
 
-                    <div className="thumbnail">
-                      <img src={item.image} alt={item.name} />
-                    </div>
+      <div className="thumbnail">
+        <img src={item.image} alt={item.name} />
+      </div>
 
-                    <div className="information">
-                      <h6 className="title">{item.name}</h6>
-                      <span>SKU: {item.sku}</span>
-                    </div>
-                  </div>
+      <div className="information">
+        <h6 className="title">{item.name}</h6>
+        <span>SKU: {item.sku}</span>
+      </div>
+    </div>
 
-                  <div className="price"><p>₹{item.price}</p></div>
+    <div className="price">
+      <p>₹{item.price}</p>
+    </div>
 
-                  <div className="quantity">
-                    <div className="quantity-edit">
-                      <input className="input" value={item.quantity ?? 1} readOnly />
-                    </div>
-                  </div>
+    <div className="quantity">
+      <div className="quantity-edit">
+        <input
+          className="input"
+          value={item.qty}
+          readOnly
+        />
+      </div>
+    </div>
 
-                  <div className="subtotal">
-                    <p>₹{item.price * (item.quantity ?? 1)}</p>
-                  </div>
-                </div>
-              ))}
+    <div className="subtotal">
+      <p>₹{(item.price * item.qty).toFixed(2)}</p>
+    </div>
+  </div>
+))}
 
               <div className="bottom-cupon-code-cart-area">
                 <button
@@ -138,9 +147,14 @@ const grandTotal = subtotal + gstAmount;
 				</div>
 
                 <div class="bottom">
-                    <div class="button-area">
-                        <button class="rts-btn btn-primary">Proceed To Checkout</button>
-                    </div>
+				<div className="button-area">
+				<Link
+					href="/CheckOut"
+					className="rts-btn btn-primary"
+				>
+					Proceed To Checkout
+				</Link>
+				</div>
                 </div>
             </div>
           </div>

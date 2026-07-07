@@ -59,7 +59,30 @@ export default function RootLayout({
           strategy="afterInteractive"
         />
 
+
+{/* SEO */}
+<script
+  type="application/ld+json"
+  dangerouslySetInnerHTML={{
+    __html: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "VaisKart",
+      "url": "https://vaiskart.shop",
+      "founder": {
+        "@type": "Person",
+        "name": "Joseph Karthick"
+      },
+      "foundingDate": "2025",
+      "logo": "https://vaiskart.shop/logo.png",
+      "description": "Manufacturer and supplier of premium garbage bags and household packaging products."
+    }),
+  }}
+/>		
+
       </body>
+	  
+	  
     </html>
   );
 }
