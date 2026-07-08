@@ -507,7 +507,7 @@ const closeMobileMenu = () => {
               <div className="logo-search-category-wrapper after-md-device-header header-mid-five-call">
                 <a href="index.html" className="logo-area">
                   <img
-                    src="/assets/images/logo/logo-01.svg"
+                    src="/assets/images/logo/logo-01.png"
                     alt="logo-main"
                     className="logo"
                   />

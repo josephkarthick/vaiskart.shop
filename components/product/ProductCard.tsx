@@ -4,15 +4,29 @@ import Link from "next/link";
 import { useCart } from "@/components/cart/CartContext";
 import { notify } from "@/components/common/toast";
 
-type Product = {
+export interface Product {
   id: number;
+  category: string;
   name: string;
-  image: string;
+  description: string;
   weight: string;
+
   price: number;
   mrp: number;
-  discount?: number;
-};
+  discount: number;
+  gst: number;
+
+  featured: boolean;
+  new_arrival?: boolean; // Optional
+  ads: boolean;
+
+  sku: string;
+  tags: string;
+  type: string;
+
+  image: string;
+  images: string[];
+}
 
 type ProductCardProps = {
   product: Product;

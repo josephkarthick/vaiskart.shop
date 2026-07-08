@@ -5,18 +5,26 @@ import Link from "next/link";
 import { useCart } from "@/components/cart/CartContext";
 import { notify } from "@/components/common/toast";
 
-type Product={
-  id:number;
-  name:string;
-  description:string;
-  image:string;
-  images?:string[];
-  price:number;
-  mrp:number;
-  sku:string;
-  tags:string;
-  weight:string;
-  type:string;
+type Product = {
+  id: number;
+  category: string;
+  name: string;
+  description: string;
+  image: string;
+  images?: string[];
+
+  price: number;
+  mrp: number;
+  gst: number;
+
+  sku: string;
+  tags: string;
+  weight: string;
+  type: string;
+
+  featured?: boolean;
+  new_arrival?: boolean;
+  ads?: boolean;
 };
 
 type Props={
@@ -28,7 +36,7 @@ type Props={
 export default function QuickViewModal({product,isOpen,onClose}:Props){
   const {addToCart}=useCart();
   const [qty,setQty]=useState(1);
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [selectedImage, setSelectedImage] = useState<string>("");
 
   useEffect(()=>{
     if(product){

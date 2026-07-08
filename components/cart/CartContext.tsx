@@ -10,14 +10,20 @@ import {
 
 export interface CartItem {
   id: number;
-  name: string;
   category: string;
-  image: string;
-  price: number;
-  old_price?: number;
+  name: string;
   weight: string;
+
+  price: number;
+  gst: number;
+  sku: string;
+
+  image: string;
   qty: number;
+
+  old_price?: number;
 }
+
 
 interface CartContextType {
   cartItems: CartItem[];

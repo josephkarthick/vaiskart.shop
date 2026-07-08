@@ -12,11 +12,11 @@ export default function CheckOut() {
     0
   );
 
-  const gstAmount = cartItems.reduce(
-    (sum, item) =>
-      sum + (item.price * item.qty * item.gst) / 100,
-    0
-  );
+const gstAmount = cartItems.reduce(
+  (sum, item) =>
+    sum + (item.price * item.qty * (item.gst ?? 18)) / 100,
+  0
+);
 
   const grandTotal = subtotal + gstAmount;
 
@@ -88,12 +88,12 @@ We'll contact you shortly to confirm your order.`;
           <form action="#">
             <div className="single-input">
               <label htmlFor="email">Email Address*</label>
-              <input id="email" type="text" required="" />
+              <input id="email" type="text" required />
             </div>
             <div className="half-input-wrapper">
               <div className="single-input">
                 <label htmlFor="f-name">First Name*</label>
-                <input id="f-name" type="text" required="" />
+                <input id="f-name" type="text" required />
               </div>
               <div className="single-input">
                 <label htmlFor="l-name">Last Name*</label>
@@ -107,7 +107,7 @@ We'll contact you shortly to confirm your order.`;
             </div>
             <div className="single-input">
               <label htmlFor="street">Street Address*</label>
-              <input id="street" type="text" required="" />
+              <input id="street" type="text" required />
             </div>
             <div className="single-input">
               <label htmlFor="city">Town / City*</label>
@@ -119,7 +119,7 @@ We'll contact you shortly to confirm your order.`;
             </div>
             <div className="single-input">
               <label htmlFor="zip">Zip Code*</label>
-              <input id="zip" type="text" required="" />
+              <input id="zip" type="text" required />
             </div>
             <div className="single-input">
               <label htmlFor="phone">Phone*</label>

@@ -109,7 +109,7 @@ export default function Footer() {
                 <input
                   type="email"
                   placeholder="sales@vaiskart"
-                  required=""
+                  required
                 />
                 <button className="rts-btn btn-primary">For Qutation</button>
               </form>

@@ -21,7 +21,7 @@ const subtotal = cartItems.reduce(
 const gstAmount = cartItems.reduce(
   (sum, item) =>
     sum +
-    (item.price * item.qty * item.gst) / 100,
+    (item.price * item.qty * (item.gst ?? 18)) / 100,
   0
 );
 
@@ -146,7 +146,7 @@ const grandTotal = subtotal + gstAmount;
 				
 				</div>
 
-                <div class="bottom">
+                <div className="bottom">
 				<div className="button-area">
 				<Link
 					href="/CheckOut"
